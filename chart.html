@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EUR/USD M5 Plot Chart</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="chart.css" />
+  </head>
+  <body class="chartBody">
+    <div class="chartApp">
+      <header class="chartHeader">
+        <div>
+          <p class="eyebrow">EUR/USD Smart Money Machine</p>
+          <h1>EUR/USD M5 Plot Chart</h1>
+          <p class="sub">Read-only mirror of the scanner’s EUR/USD M5 chart and levels.</p>
+        </div>
+        <div class="headerActions">
+          <a class="plotChartButton mutedButton" href="index.html">← Back to Scanner</a>
+          <div id="chartClock" class="clockPill">Loading time...</div>
+          <div id="chartStatus" class="chartLivePill">● Chart loading</div>
+        </div>
+      </header>
+
+      <div id="chartError" class="error hidden"></div>
+
+      <main class="chartGrid">
+        <section class="chartShell">
+          <div class="chartTopBar">
+            <div>
+              <span class="chartSymbol">EUR/USD</span>
+              <b>M5 Mirror Candlestick Chart</b>
+            </div>
+            <div class="chartStats">
+              <button id="resetViewBtn" type="button" class="chartViewButton">Reset view</button>
+              <span>Last price <b id="lastPrice">—</b></span>
+              <span>Last scan <b id="lastScan">—</b></span>
+              <span>Axis <b>London</b></span>
+              <span>Current candle <b id="currentCandleStatus">building</b></span>
+            </div>
+          </div>
+          <div id="chartWrap" class="chartWrap">
+            <div id="chartContainer" class="chartContainer"></div>
+            <div class="chartBrandStamp" aria-hidden="true">
+              <span>EUR/USD SMART MONEY MACHINE</span>
+              <small>M5 mirror chart · London time</small>
+            </div>
+            <div id="zoneOverlay" class="zoneOverlayLayer"></div>
+            <div id="positionOverlay" class="positionOverlayLayer"></div>
+            <div id="loadingOverlay" class="loadingOverlay">Loading EUR/USD M5 chart...</div>
+          </div>
+        </section>
+
+        <aside class="chartControls card">
+          <div class="chartMirrorCards" aria-label="Scanner mirror cards">
+            <div id="chartBiasCard" class="card metric chartMirrorMetric">
+              <div id="chartBiasIcon" class="metricIcon neutral">●</div>
+              <span>Scanner bias</span>
+              <h3 id="chartBiasValue" class="neutral">—</h3>
+            </div>
+            <div id="chartConfidenceCard" class="card metric chartMirrorMetric">
+              <div id="chartConfidenceIcon" class="metricIcon neutral">●</div>
+              <span>Institutional confidence</span>
+              <h3 id="chartConfidenceValue" class="neutral">—</h3>
+            </div>
+          </div>
+
+          <div class="sectionHead">
+            <div>
+              <h2>Plot on chart</h2>
+              <p class="muted">Candles are always visible. The chart opens clean; tick boxes only add scanner overlays.</p>
+            </div>
+          </div>
+
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="bestActiveDemand" /> <span>Best active demand zone</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="bestActiveSupply" /> <span>Best active supply zone</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="lockedDemand" /> <span>Locked demand zone</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="lockedSupply" /> <span>Locked supply zone</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="fibGolden" /> <span>Fib golden zone</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="fibRed" /> <span>Fib red zone</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="bosChoch" /> <span>BOS / CHoCH lines</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="liquidity" /> <span>Meaningful buy-side / sell-side liquidity</span></label>
+          <label class="chartToggle"><input type="checkbox" autocomplete="off" data-layer="invalidation" /> <span>Invalidation line</span></label>
+
+          <div id="overlayStatus" class="overlayStatus"><b>Clean chart:</b> No scanner overlays selected. Tick a layer above when you want it plotted.</div>
+
+          <div class="positionToolCard">
+            <div class="positionToolTitle">Position tool</div>
+            <p class="muted">Add a draggable long or short position. Drag Entry, Stop, or Target on the chart. RR updates live.</p>
+            <div class="positionToolButtons">
+              <button id="longToolBtn" type="button" class="positionToolButton long">Long position</button>
+              <button id="shortToolBtn" type="button" class="positionToolButton short">Short position</button>
+              <button id="clearToolBtn" type="button" class="positionToolButton clear">Clear</button>
+            </div>
+            <div id="positionToolReadout" class="positionToolReadout">No position tool active.</div>
+          </div>
+
+          <div class="chartControlNote">
+            <b>Base layer:</b> EUR/USD M5 candles stay on permanently. The chart opens with no overlays ticked. The time axis is forced to Europe/London time. The mirror candle updates from the master scanner state. Best active demand/supply mirror the same values shown on the scanner. If a selected scanner zone changes, it moves on the chart; if it has not changed, it stays visually stable. Liquidity filters out tiny micro-levels and favours obvious swing/equal-high/equal-low and PDH/PDL levels. The long/short position tool is manual and draggable; it does not change scanner logic.
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="chart.js"></script>
+  </body>
+</html>

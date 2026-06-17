@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EUR/USD Smart Money Machine V1.0</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header>
+        <div>
+          <p class="eyebrow">EUR/USD Smart Money Machine V1.0</p>
+          <h1>M5 EUR/USD Smart Money Control Board</h1>
+          <p class="sub">Live EUR/USD Smart Money Roadmap</p>
+        </div>
+        <div class="headerActions">
+          <a class="plotChartButton" href="chart.html">📈 Plot Chart</a>
+          <div id="liveClock" class="clockPill">Loading time...</div>
+          <div class="livePill">● Live updates</div>
+        </div>
+      </header>
+      <div id="error" class="error hidden"></div>
+      <main id="content">
+        <section class="card"><h2>Loading latest market read...</h2><p class="muted">Please wait while the dashboard updates.</p></section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

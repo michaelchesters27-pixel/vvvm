@@ -1,0 +1,16 @@
+{
+  "name": "eurusd-smart-money-machine-scanner-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EUR/USD Smart Money Machine V1.0 scanner-only build with M5 Fib, liquidity radar, DXY Dollar Pressure, locked M5 plotting zones, and closed-candle stability.",
+  "engines": {
+    "node": "20.x",
+    "npm": ">=10 <11"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('EUR/USD Smart Money Machine V1.0 scanner-only build ready')\"",
+    "start": "node -e \"console.log('Static Netlify project - no local server required')\""
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
